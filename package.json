@@ -11,24 +11,24 @@
     "check": "oxlint && oxfmt"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.10",
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.14",
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1",
     "katex": "^0.19.1",
     "lite-youtube-embed": "^0.4.0",
     "mermaid": "^12.4.1",
     "reading-time": "^1.5.0",
     "satteri": "^0.11.7",
     "sharp": "^0.35.6",
-    "starlight-links-validator": "^0.27.1",
-    "takumi-js": "^2.22.1"
+    "starlight-links-validator": "^0.27.2",
+    "takumi-js": "^2.23.2"
   },
   "devDependencies": {
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.29.0"
 }
