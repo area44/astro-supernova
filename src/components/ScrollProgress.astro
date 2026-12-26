@@ -40,7 +40,7 @@
   updateScrollProgress();
 
   // Handle Astro page transitions: reset cached element and update progress
-  document.addEventListener('astro:after-swap', () => {
+  document.addEventListener("astro:after-swap", () => {
     progressLine = null;
     updateScrollProgress();
   });

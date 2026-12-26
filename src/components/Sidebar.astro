@@ -1,8 +1,8 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
+import MobileMenuFooter from "@astrojs/starlight/components/MobileMenuFooter.astro";
 import SidebarPersister from "@astrojs/starlight/components/SidebarPersister.astro";
 import SidebarSublist from "@astrojs/starlight/components/SidebarSublist.astro";
-import MobileMenuFooter from "@astrojs/starlight/components/MobileMenuFooter.astro";
 import type { Props } from "@astrojs/starlight/props";
 
 import TabbedContent from "./tabs/TabbedContent.astro";
@@ -36,6 +36,18 @@ const getIcon = (label: string) => {
   return "open-book";
 };
 
+/** Get the first link href for a group. */
+const getFirstLink = (entries: SidebarEntry[]): string | undefined => {
+  for (const entry of entries) {
+    if (entry.type === "link") return entry.href;
+    if (entry.type === "group") {
+      const nested = getFirstLink(entry.entries);
+      if (nested) return nested;
+    }
+  }
+  return undefined;
+};
+
 /** Determine if an array of sidebar items contains the current page.  */
 const isCurrent = (sidebar: SidebarEntry[]): boolean =>
   sidebar
@@ -56,6 +68,7 @@ const isInitial = (entries: SidebarEntry[], index: number) =>
         sidebar.map(({ label, entries }, index) => (
           <TabListItem
             id={makeId(label)}
+            href={getFirstLink(entries)}
             initial={isInitial(entries, index)}
             class="tab-item"
           >
@@ -72,15 +85,17 @@ const isInitial = (entries: SidebarEntry[], index: number) =>
       ))
     }
   </TabbedContent>
-  <div class="md:sl-hidden">
-    <MobileMenuFooter {...Astro.props} />
-  </div>
 </SidebarPersister>
+
+<div class="md:sl-hidden">
+  <MobileMenuFooter />
+</div>
 
 <style>
   /** Always show the scrollbar gutter. */
   :global(.sidebar-pane) {
-    overflow-y: scroll;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
   }
 
   /* Styles for the custom tab switcher. */
