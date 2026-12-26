@@ -198,19 +198,7 @@ By default, Starlight provides a vertical sidebar. For larger documentation site
 
     <style>
       div {
-        animation: tab-panel-appear 10s steps(2, jump-none) 1;
-      }
-
-      div[data-initial],
-      div[role='tabpanel'] {
-        animation: none;
-      }
-
-      @keyframes tab-panel-appear {
-        from {
-          display: none;
-          content-visibility: hidden;
-        }
+        contain: content;
       }
     </style>
     ```
@@ -259,6 +247,18 @@ By default, Starlight provides a vertical sidebar. For larger documentation site
       return "open-book";
     };
 
+    /** Get the first link href for a group. */
+    const getFirstLink = (entries: SidebarEntry[]): string | undefined => {
+      for (const entry of entries) {
+        if (entry.type === "link") return entry.href;
+        if (entry.type === "group") {
+          const nested = getFirstLink(entry.entries);
+          if (nested) return nested;
+        }
+      }
+      return undefined;
+    };
+
     /** Determine if an array of sidebar items contains the current page.  */
     const isCurrent = (sidebar: SidebarEntry[]): boolean =>
       sidebar
@@ -279,6 +279,7 @@ By default, Starlight provides a vertical sidebar. For larger documentation site
             sidebar.map(({ label, entries }, index) => (
               <TabListItem
                 id={makeId(label)}
+                href={getFirstLink(entries)}
                 initial={isInitial(entries, index)}
                 class="tab-item"
               >
